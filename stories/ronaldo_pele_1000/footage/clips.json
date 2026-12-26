@@ -1,0 +1,20 @@
+{
+ "pele":{"credit":"صورة حقيقية: Indalécio Wanderley / O Cruzeiro، ‏19 نوفمبر 1969","shots":[
+  {"file":"pele_1_goal.jpg","at":0,"a":[0.5,0.5,1],"b":[0.1,0.6,1.05]},
+  {"file":"pele_2_ball_in.jpg","at":2.9,"a":[0.55,0.5,1],"b":[0.3,0.6,1.12]}]},
+ "cr":{"credit":"صورة أرشيفية: Kskhh، ‏29 أغسطس 2025 (CC0)","shots":[
+  {"file":"ronaldo_nassr_2025.jpg","at":0,"a":[0.45,0.55,1],"b":[0.46,0.62,1.75]}]},
+ "crowd":{"credit":"صورة حقيقية: Indalécio Wanderley / O Cruzeiro، ‏19 نوفمبر 1969","shots":[
+  {"file":"pele_3_picks_ball.jpg","at":0,"a":[0.35,0.5,1],"b":[0.55,0.55,1.1]},
+  {"file":"pele_4_kiss.jpg","at":2.5,"a":[0.4,0.5,1],"b":[0.5,0.45,1.2]}]},
+ "half2":{"credit":"صورة: YantsImages، أرمينيا والبرتغال، ‏6 سبتمبر 2025 (CC BY-SA 4.0)","shots":[
+  {"file":"ronaldo_celebrates_2025.jpg","at":0,"a":[0.54,0.5,1],"b":[0.55,0.5,1.1]}]},
+ "globe":{"credit":"لقطة حقيقية: NASA / محطة الفضاء الدولية","shots":[{"file":"globe.mp4","video":true,"at":0,"a":[0.5,0.5,1]}]},
+ "folha":{"credit":"الكرة في متحف ماراكانا. صورة: Rjcastillo (CC BY 4.0)","shots":[
+  {"draw":true,"at":0},{"file":"ball_1000_museum.jpg","at":5.1,"a":[0.5,0.45,1],"b":[0.64,0.55,1.9]}]},
+ "eight":{"credit":"صورتان: Jahrenvisuals، ‏27 سبتمبر 2026 (CC BY 4.0) · Kskhh (CC0)","shots":[
+  {"draw":true,"at":0},{"file":"ronaldo_bench_2026.jpg","at":2.0,"a":[0.5,0.4,1],"b":[0.5,0.38,1.12]},
+  {"file":"ronaldo_nassr_2025.jpg","at":3.9,"a":[0.46,0.62,1.75],"b":[0.45,0.55,1.3]}]},
+ "ask":{"credit":"صورتان: Indalécio Wanderley، ‏1969 · Jahrenvisuals، ‏2026 (CC BY 4.0)","shots":[
+  {"file":"pele_3_picks_ball.jpg","at":0},{"file":"ronaldo_bench_2026.jpg","at":99}]}
+}

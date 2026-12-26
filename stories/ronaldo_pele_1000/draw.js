@@ -42,6 +42,30 @@ function tw(p,q){dark();const NP=128,NR=99,keep=77;T_('بيليه',788,1068,64,'
  const down=io((q-1.7)/1.8),nR=Math.round(992*cl(g*1.3)),nP=Math.round(1281*g);const lo=q>3.4;T_(lo?'أقل من 800':String(lo?0:Math.round(mix(nP,800,down))),788,lo?450:165,lo?78:120,lo?'#fff':'#f3ead2');T_(String(nR),298,345,lo?150:120,GO,{sc:lo?1+.06*Math.sin(q*6):1});
  if(q>.5&&q<3.4)chip('بلا وديات',150,(q-.5)/.35,{x:290,z:80,bg:RE,c:'#fff'});}
 function wrap(s,z,m){c.font=`500 ${z}px R`;const o=[];let l='';for(const w of s.split(' ')){const n=l?l+' '+w:w;if(c.measureText(n).width>m){o.push(l);l=w}else l=n}o.push(l);return o}
-function draw(t,cap=true){let i=T.findIndex(s=>t<s.t+s.d);if(i<0)i=T.length-1;const s=T[i],p=t-s.t;c.globalAlpha=1;D[s.k](p,s.d);
- const x=.22;if(i&&p<x&&!['cr','filter','half2'].includes(s.k)){c.save();const b=document.createElement('canvas');b.width=W;b.height=H;b.getContext('2d').drawImage(c.canvas,0,0);D[T[i-1].k](T[i-1].d,T[i-1].d);c.globalAlpha=p/x;c.drawImage(b,0,0);c.restore()}
- c.globalAlpha=1;if(cap){c.fillStyle='#07130dd9';c.fillRect(0,1140,W,210);const L=wrap(s.x,38,980);L.forEach((l,j)=>T_(l,540,1205+(j-(L.length-1)/2)*56,38,'#fff',{w:500}));T_(s.s,540,1318,26,'#ffffffb0',{w:400})}else T_(s.s,540,1318,26,'#ffffffb0',{w:400})}
+// real footage. CLIPS[key].shots: {file, at, a:[cx,cy,zoom], b:[cx,cy,zoom]}; cx/cy are 0..1 in the picture, zoom 1 = cover the frame
+let F={};const S_={},OV={};
+function pic(im,cx,cy,z){const H=1150,k=Math.max(W/im.width,H/im.height)*z,w=im.width*k,h=im.height*k;c.drawImage(im,cl(W/2-cx*w,W-w,0),cl(H/2-cy*h,H-h,0),w,h)}
+function scene(s,p){const C=CLIPS[s.k];if(!C)return D[s.k](p,s.d);
+ let i=C.shots.length-1;while(i&&p<C.shots[i].at)i--;const q=C.shots[i],end=(C.shots[i+1]||{at:s.d}).at;if(q.draw)return D[s.k](p,s.d);if(s.k=='ask')return OV.ask(p);const u=cl((p-q.at)/(end-q.at));
+ const v=e(u*.9)*.5+u*.5,A=q.a||[.5,.5,1],B=q.b||A,im=q.video?F[s.k]:S_[q.file];pic(im,mix(A[0],B[0],v),mix(A[1],B[1],v),mix(A[2],B[2],v));
+ const g=c.createLinearGradient(0,650,0,1150);g.addColorStop(0,'#0000');g.addColorStop(1,'#000b');c.fillStyle=g;c.fillRect(0,0,W,H);
+ if(i&&p-q.at<.12){c.fillStyle='#fff';c.globalAlpha=.55*(1-(p-q.at)/.12);c.fillRect(0,0,W,H);c.globalAlpha=1}
+ (OV[s.k]||(()=>{}))(p,s.d)}
+function tag(t){c.font='500 30px R';const w=c.measureText(t).width+44;c.fillStyle='#000a';c.fillRect(1040-w,34,w,54);T_(t,1040-w/2,62,30,'#fff',{w:500})}
+async function loadStills(m){await Promise.all(Object.entries(m).map(async([k,u])=>{const i=new Image();i.src='data:image/jpeg;base64,'+u;await i.decode();S_[k]=i}))}
+OV.pele=p=>{T_('1969',540,130,120,'#fff',{dir:'ltr'});if(p>1.5)chip('الهدف 1000',290,(p-1.5)/.35,{bg:'#3a3021',c:'#efe4c8',z:96})};
+OV.cr=p=>{tag('أرشيف 2025 · ليست لحظة الهدف');T_('2026',200,130,110,'#fff',{dir:'ltr'});if(p>1.5)chip('الهدف 992',1030,(p-1.5)/.35,{c:GO,z:104})};
+OV.crowd=p=>{if(p>.7)chip(p<2.5?'التقط الكرة':'اقتحموا الملعب',1030,p<2.5?(p-.7)/.35:(p-2.5)/.35,{bg:'#3a3021',c:'#efe4c8'})};
+OV.half2=(p,d)=>{T_('+'+Math.round(492*io((p-.4)/(d-1.8))),225,330,160,GO,{dir:'ltr'});if(p>1.2)chip('بعد الثلاثين',1030,(p-1.2)/.35)};
+OV.folha=p=>{tag('كرة الهدف الألف الحقيقية');chip('ربما 1001؟',1030,1,{bg:RE,c:'#fff',z:110})};
+OV.eight=p=>{if(p<3.9)chip('اعتزل دوليًا',1030,(p-2)/.35);else chip('النصر فقط',1030,(p-3.9)/.35,{bg:GO,c:'#17351f'})};
+OV.ask=p=>{const q=e(p/.6),half=(im,x,cx,cy,z)=>{c.save();c.beginPath();c.rect(x,0,540,H);c.clip();const k=H/im.height*z,w=im.width*k,h=im.height*k;c.drawImage(im,cl(x+270-cx*w,x+540-w,x),cl(H*.42-cy*h,H-h,0),w,h);c.restore()};
+ half(S_['pele_3_picks_ball.jpg'],540+(1-q)*540,.5,.5,1.1+p*.015);half(S_['ronaldo_bench_2026.jpg'],-(1-q)*540,.48,.4,1.05+p*.015);
+ const g=c.createLinearGradient(0,600,0,1140);g.addColorStop(0,'#0000');g.addColorStop(1,'#000c');c.fillStyle=g;c.fillRect(0,0,W,H);c.fillStyle='#fff';c.fillRect(536,0,8,H*q);
+ T_('بيليه',810,1050,96,'#efe4c8',{a:q});T_('رونالدو',270,1050,96,'#fff',{a:q});ball(540,640,44+Math.sin(p*4)*5,{glow:'#fff'});if(p>1)chip('من صاحب الألف؟',165,(p-1)/.4,{z:108})};
+OV.globe=(p)=>{if(p<1.9)chip('هل هذا عادل؟',1010,p/.35,{bg:CR,c:'#224A2E'});else chip('سانتوس حول العالم',1010,(p-1.9)/.35)};
+async function setF(m){F={};await Promise.all(Object.entries(m).map(async([k,u])=>{const i=new Image();i.src='data:image/jpeg;base64,'+u;await i.decode();F[k]=i}))}
+function cred(s,p){const C=CLIPS[s.k];return C&&!(C.shots[0].draw&&p<C.shots[1].at)?C.credit:s.s}
+function draw(t,cap=true){let i=T.findIndex(s=>t<s.t+s.d);if(i<0)i=T.length-1;const s=T[i],p=t-s.t;c.globalAlpha=1;scene(s,p);
+ const x=.22;if(i&&p<x&&!['cr','filter','half2'].includes(s.k)){c.save();const b=document.createElement('canvas');b.width=W;b.height=H;b.getContext('2d').drawImage(c.canvas,0,0);scene(T[i-1],T[i-1].d);c.globalAlpha=p/x;c.drawImage(b,0,0);c.restore()}
+ c.globalAlpha=1;if(cap){c.fillStyle='#07130dd9';c.fillRect(0,1140,W,210);const L=wrap(s.x,38,980);L.forEach((l,j)=>T_(l,540,1205+(j-(L.length-1)/2)*56,38,'#fff',{w:500}));T_(cred(s,p),540,1318,26,'#ffffffb0',{w:400})}else T_(cred(s,p),540,1318,26,'#ffffffb0',{w:400})}
