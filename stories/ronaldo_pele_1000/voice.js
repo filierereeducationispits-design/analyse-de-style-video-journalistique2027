@@ -1,4 +1,5 @@
 // node voice.js <recording.(m4a|mp3|wav)> [folder with replacement sentences 03.wav, 09.m4a …]
+// Sentence 7: eleven_v4 read the vowelled يَعُدُّ as يُعَدّ; writing the word as /jaˈʕudd/ in the prompt gave the right reading (voice/replace/07.wav)
 // One recording, a pause between the 18 sentences (2 s is ideal, 0.3 s is enough) -> voice/voice.m4a, voice/timings.json, voice/subtitles_ar.srt
 const {spawnSync}=require('child_process'),fs=require('fs'),path=require('path'),V=path.join(__dirname,'voice'),TM=path.join(V,'timings.json');
 fs.mkdirSync(V,{recursive:true});fs.rmSync(TM,{force:true});const {T,extra:EX}=require('./story.js'),[rec,rep]=process.argv.slice(2),N=T.length;
