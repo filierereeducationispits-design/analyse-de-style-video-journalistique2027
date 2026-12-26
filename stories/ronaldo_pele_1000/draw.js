@@ -92,4 +92,4 @@ function draw(t,cap=true){let i=T.findIndex(s=>t<s.t+s.d);if(i<0)i=T.length-1;co
  if(cap){const L=wrap(s.x,44,830);L.forEach((l,j)=>T_(l,540,1505+(j-(L.length-1)/2)*58,44,'#fff',{w:500}))}
  let z=25;const cr=cred(s,p*s.d0/s.d);c.font=`400 ${z}px R`;while(c.measureText(cr).width>880&&z>18)c.font=`400 ${--z}px R`;T_(cr,540,1640,z,'#ffffffb0',{w:400});
  // narration is an AI voice: said on the first and last scene
- if(Object.keys(window.VT||{}).length&&(s.k=='spot'||s.k=='ask'))T_('التعليق الصوتي مولّد بالذكاء الاصطناعي',540,1690,25,'#ffffffb0',{w:400})}
+ if(Object.keys(window.VT||{}).length&&(s.k=='spot'||s.k=='ask'))T_(window.MIX?'التعليق والموسيقى والمؤثرات الصوتية مولّدة بالذكاء الاصطناعي':'التعليق الصوتي مولّد بالذكاء الاصطناعي',540,1690,25,'#ffffffb0',{w:400})}
