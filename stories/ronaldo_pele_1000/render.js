@@ -1,0 +1,11 @@
+// node render.js <font.ttf> <outdir> [stills]   needs playwright and ffmpeg
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),{spawn,execFileSync}=require('child_process');
+const {T,total}=require('./story.js');const [font,out,mode]=process.argv.slice(2),FPS=30;
+const html=`<meta charset=utf8><style>@font-face{font-family:R;src:url(data:font/ttf;base64,${fs.readFileSync(font).toString('base64')});font-weight:100 900}</style><canvas id=c></canvas><script>${fs.readFileSync(path.join(__dirname,'story.js'),'utf8')}</script><script>${fs.readFileSync(path.join(__dirname,'draw.js'),'utf8')}</script>`;
+(async()=>{fs.mkdirSync(out,{recursive:true});const b=await chromium.launch();
+const open=async()=>{const p=await b.newPage();p.on('pageerror',e=>{console.error(e);process.exit(1)});await p.setContent(html);await p.evaluate(async()=>{await Promise.all([400,500,700].map(w=>document.fonts.load(w+' 40px R','ابج')))});return p};
+const grab=(p,t)=>p.evaluate(t=>{draw(t);return c.canvas.toDataURL('image/jpeg',.93).split(',')[1]},t).then(s=>Buffer.from(s,'base64'));
+if(mode=='stills'){const p=await open();let i=0;for(const s of T)for(const f of [.35,.93])fs.writeFileSync(`${out}/s${String(i++).padStart(2,'0')}.jpg`,await grab(p,s.t+s.d*f))}
+else{const F=Math.ceil(total*FPS),N=Math.max(1,require('os').cpus().length),parts=[];await Promise.all([...Array(N)].map(async(_,k)=>{const a=Math.floor(F*k/N),z=Math.floor(F*(k+1)/N),f=`${out}/p${k}.mp4`;parts[k]=f;const p=await open(),ff=spawn('ffmpeg',['-y','-v','error','-f','image2pipe','-framerate',FPS,'-c:v','mjpeg','-i','-','-c:v','libx264','-threads','1','-preset','veryfast','-crf','20','-pix_fmt','yuv420p',f],{stdio:['pipe','inherit','inherit']});for(let i=a;i<z;i++)if(!ff.stdin.write(await grab(p,i/FPS)))await new Promise(r=>ff.stdin.once('drain',r));ff.stdin.end();await new Promise(r=>ff.on('close',r))}));
+fs.writeFileSync(`${out}/l.txt`,parts.map(f=>`file '${path.resolve(f)}'`).join('\n'));execFileSync('ffmpeg',['-y','-v','error','-f','concat','-safe','0','-i',`${out}/l.txt`,'-c','copy','-movflags','+faststart',`${out}/preview.mp4`])}
+await b.close();console.log('total',total.toFixed(1),'words',T.reduce((a,s)=>a+s.n,0))})();
