@@ -1,0 +1,13 @@
+{
+ "spot": {"shots": [{"ai": "R1", "at": 0}]},
+ "gap": {"shots": [{"ai": "R3", "at": 0}, {"draw": true, "at": 1, "from": true}]},
+ "cal69": {"shots": [{"ai": "R5", "at": 0, "inv": true}]},
+ "tower": {"shots": [{"ai": "P2", "at": 0, "a": [0.5, 0.68, 2], "b": [0.5, 0.28, 1.6]}, {"draw": true, "at": 1.5, "from": true}]},
+ "globe": {"shots": [{"ai": "R4", "at": 0}]},
+ "cups": {"shots": [{"ai": "P1", "at": 0, "a": [0.5, 0.5, 1], "b": [0.5, 0.32, 1.35]}]},
+ "folha": {"shots": [{"ai": "R7", "at": 0}, {"draw": true, "at": 1.9}, {"file": "ball_1000_museum.jpg", "at": 5.1, "a": [0.5, 0.45, 1], "b": [0.6, 0.52, 1.35]}]},
+ "eight": {"shots": [{"ai": "R8", "at": 0}, {"file": "ronaldo_bench_2026.jpg", "at": 2, "a": [0.5, 0.4, 1], "b": [0.5, 0.38, 1.12]}, {"file": "ronaldo_nassr_2025.jpg", "at": 3.9, "a": [0.46, 0.62, 1.4], "b": [0.45, 0.55, 1.1]}]},
+ "derby": {"shots": [{"ai": "R6", "at": 0, "inv": true}]},
+ "zero": {"shots": [{"ai": "R2", "at": 0}]},
+ "ask": {"shots": [{"ai": "P3", "at": 0, "a": [0.5, 0.28, 1.5], "b": [0.5, 0.35, 1]}]}
+}
