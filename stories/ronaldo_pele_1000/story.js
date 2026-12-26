@@ -19,5 +19,7 @@ const S=[
 ['zero','وقد يأتي الهدف الألف من المكان نفسه: نقطة بيضاء.','وَقَدْ يَأْتِي الْهَدَفُ الْأَلْفُ مِنَ الْمَكَانِ نَفْسِهِ: نُقْطَةٍ بَيْضَاءَ.','رسم توضيحي'],
 ['ask','فمن صاحب الألف في رأيك: بيليه أم رونالدو؟','فَمَنْ صَاحِبُ الْأَلْفِ فِي رَأْيِكَ: بِيلِيهْ أَمْ رُونَالْدُو؟','شاركنا رأيك في التعليقات']];
 const extra={gap:.8,filter:1.2,folha:.8,zero:2,ask:2,spot:1};
-let t=0;const T=S.map(([k,x,v,s])=>{const n=v.split(/\s+/).length,d=+Math.max(3,n/135*60+.4+(extra[k]||0)).toFixed(2);const o={k,x,v,s,t,d,n};t+=d;return o});
-if(typeof module!=='undefined')module.exports={T,total:t};
+// voice/timings.json (made by voice.js) replaces the estimated durations; d0 keeps the length the animation was drawn for
+const VT=typeof module!=='undefined'?(()=>{try{return JSON.parse(require('fs').readFileSync(__dirname+'/voice/timings.json','utf8'))}catch{return {}}})():(window.VT||{});
+let t=0;const T=S.map(([k,x,v,s])=>{const n=v.split(/\s+/).length,d0=+Math.max(3,n/135*60+.4+(extra[k]||0)).toFixed(2),d=VT[k]||d0;const o={k,x,v,s,t,d,d0,n};t+=d;return o});
+if(typeof module!=='undefined')module.exports={T,total:t,VT};

@@ -52,7 +52,7 @@ function pic(im,cx,cy,z,full){if(full||im.height>im.width*1.1)return cover(c,im,
  if(!BL.has(im)){const k=mk(W,H),g=k.getContext('2d');g.filter='blur(38px) brightness(.42)';cover(g,im,.5,.5,1.12,0,0,W,H);BL.set(im,k)}c.drawImage(BL.get(im),0,-Y0);
  const g=band.getContext('2d');g.globalCompositeOperation='source-over';g.clearRect(0,0,W,B0);cover(g,im,cx,cy,z,0,0,W,B0);g.globalCompositeOperation='destination-in';const m=g.createLinearGradient(0,0,0,B0);m.addColorStop(0,'#0000');m.addColorStop(.07,'#000');m.addColorStop(.93,'#000');m.addColorStop(1,'#0000');g.fillStyle=m;g.fillRect(0,0,W,B0);c.drawImage(band,0,0)}
 const IM=(s,q)=>q.video?F[s.k]:S_[q.file];
-function scene(s,p){const C=CLIPS[s.k];if(!C)return D[s.k](p,s.d);
+function scene(s0,p0){const s={...s0,d:s0.d0},p=p0*s0.d0/s0.d;const C=CLIPS[s.k];if(!C)return D[s.k](p,s.d);
  let i=C.shots.length-1;while(i&&p<C.shots[i].at)i--;const q=C.shots[i],end=(C.shots[i+1]||{at:s.d}).at;if(q.draw)return D[s.k](q.from?p-q.at:p,s.d);if(s.k=='ask')return OV.ask(p,s,q);const u=cl((p-q.at)/(end-q.at));
  const v=e(u*.9)*.5+u*.5,A=q.a||[.5,.5,1],B=q.b||A;pic(IM(s,q),mix(A[0],B[0],v),mix(A[1],B[1],v),mix(A[2],B[2],v),q.full||q.ai);
  const g=c.createLinearGradient(0,650,0,1150);g.addColorStop(0,'#0000');g.addColorStop(1,'#000b');c.fillStyle=g;c.fillRect(0,-Y0,W,H);
@@ -90,4 +90,4 @@ function draw(t,cap=true){let i=T.findIndex(s=>t<s.t+s.d);if(i<0)i=T.length-1;co
  const x=.22;if(i&&p<x&&!['cr','filter','half2'].includes(s.k)){prev.getContext('2d').drawImage(c.canvas,0,0);scene(T[i-1],T[i-1].d-.001);c.globalAlpha=p/x;c.drawImage(prev,0,-Y0)}
  c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;const g=c.createLinearGradient(0,1370,0,1460);g.addColorStop(0,'#07130d00');g.addColorStop(1,'#07130de6');c.fillStyle=g;c.fillRect(0,1370,W,H-1370);
  if(cap){const L=wrap(s.x,44,830);L.forEach((l,j)=>T_(l,540,1505+(j-(L.length-1)/2)*58,44,'#fff',{w:500}))}
- let z=25;const cr=cred(s,p);c.font=`400 ${z}px R`;while(c.measureText(cr).width>880&&z>18)c.font=`400 ${--z}px R`;T_(cr,540,1640,z,'#ffffffb0',{w:400})}
+ let z=25;const cr=cred(s,p*s.d0/s.d);c.font=`400 ${z}px R`;while(c.measureText(cr).width>880&&z>18)c.font=`400 ${--z}px R`;T_(cr,540,1640,z,'#ffffffb0',{w:400})}
