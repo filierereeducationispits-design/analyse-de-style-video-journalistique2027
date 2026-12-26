@@ -1,7 +1,7 @@
 // node voice.js <recording.(m4a|mp3|wav)> [folder with replacement sentences 03.wav, 09.m4a …]
 // One recording, about 2 s of silence between the 18 sentences -> voice/voice.m4a, voice/timings.json, voice/subtitles_ar.srt
 const {spawnSync}=require('child_process'),fs=require('fs'),path=require('path'),V=path.join(__dirname,'voice'),TM=path.join(V,'timings.json');
-fs.mkdirSync(V,{recursive:true});fs.rmSync(TM,{force:true});const {T}=require('./story.js'),[rec,rep]=process.argv.slice(2),N=T.length;
+fs.mkdirSync(V,{recursive:true});fs.rmSync(TM,{force:true});const {T,extra:EX}=require('./story.js'),[rec,rep]=process.argv.slice(2),N=T.length;
 const ff=a=>{const r=spawnSync('ffmpeg',['-hide_banner','-nostdin','-y',...a],{encoding:'utf8',maxBuffer:1e8});if(r.status)throw Error(r.stderr.slice(-600));return r.stderr};
 const dur=f=>+spawnSync('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',f],{encoding:'utf8'}).stdout;
 const wav=(i,o)=>ff(['-i',i,'-ac','1','-ar','48000','-af','highpass=f=80',o]);
@@ -15,7 +15,7 @@ const cut=inner.slice(0,N-1),lo=cut[N-2],hi=inner[N-1],gl=lo[1]-lo[0],gh=hi?hi[1
 let warn=gl-gh<.35?[`unclear split: shortest pause between sentences ${gl.toFixed(2)} s, longest pause inside one ${gh.toFixed(2)} s`]:[];
 const seg=T.map((x,i)=>({f:raw,a:i?cut[i-1][1]:a0,b:i<N-1?cut[i][0]:b0}));
 if(rep)for(const f of fs.readdirSync(rep)){const m=/^(\d{1,2})\./.exec(f);if(!m)continue;const o=path.join(V,`rep_${m[1]}.wav`);wav(path.join(rep,f),o);const [a,b]=trim(o);seg[m[1]-1]={f:o,a,b}}
-const EX={gap:.8,filter:1.2,folha:.8,zero:2,ask:2,spot:1},LEAD=.15;let t=0;const out={},srt=[],P=[];
+const LEAD=.15;let t=0;const out={},srt=[],P=[];
 const ts=x=>{const k=Math.round(x*1000),p=(n,l=2)=>String(n).padStart(l,'0');return `${p(Math.floor(k/36e5))}:${p(Math.floor(k/6e4)%60)}:${p(Math.floor(k/1000)%60)},${p(k%1000,3)}`};
 T.forEach((x,i)=>{const g=seg[i],a=Math.max(0,g.a-.06),n=g.b+.12-a,d=+Math.max(3,LEAD+n+.25+(EX[x.k]||0)).toFixed(2),r=n/(x.d-(EX[x.k]||0));if(r<.55||r>1.7)warn.push(`sentence ${i+1} lasts ${n.toFixed(1)} s, about ${(x.d-(EX[x.k]||0)).toFixed(1)} s expected: check the split`);
  const o=path.join(V,`s${i}.wav`);ff(['-ss',a,'-t',n,'-i',g.f,'-af',`afade=t=in:d=0.02,areverse,afade=t=in:d=0.05,areverse,adelay=${LEAD*1000},apad`,'-t',d,o]);P.push(o);out[x.k]=d;srt.push(`${i+1}\n${ts(t+LEAD)} --> ${ts(t+LEAD+n)}\n${x.x}\n`);t+=d});
