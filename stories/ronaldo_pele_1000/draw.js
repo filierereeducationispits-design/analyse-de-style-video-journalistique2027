@@ -90,4 +90,6 @@ function draw(t,cap=true){let i=T.findIndex(s=>t<s.t+s.d);if(i<0)i=T.length-1;co
  const x=.22;if(i&&p<x&&!['cr','filter','half2'].includes(s.k)){prev.getContext('2d').drawImage(c.canvas,0,0);scene(T[i-1],T[i-1].d-.001);c.globalAlpha=p/x;c.drawImage(prev,0,-Y0)}
  c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;const g=c.createLinearGradient(0,1370,0,1460);g.addColorStop(0,'#07130d00');g.addColorStop(1,'#07130de6');c.fillStyle=g;c.fillRect(0,1370,W,H-1370);
  if(cap){const L=wrap(s.x,44,830);L.forEach((l,j)=>T_(l,540,1505+(j-(L.length-1)/2)*58,44,'#fff',{w:500}))}
- let z=25;const cr=cred(s,p*s.d0/s.d);c.font=`400 ${z}px R`;while(c.measureText(cr).width>880&&z>18)c.font=`400 ${--z}px R`;T_(cr,540,1640,z,'#ffffffb0',{w:400})}
+ let z=25;const cr=cred(s,p*s.d0/s.d);c.font=`400 ${z}px R`;while(c.measureText(cr).width>880&&z>18)c.font=`400 ${--z}px R`;T_(cr,540,1640,z,'#ffffffb0',{w:400});
+ // narration is an AI voice: said on the first and last scene
+ if(Object.keys(window.VT||{}).length&&(s.k=='spot'||s.k=='ask'))T_('التعليق الصوتي مولّد بالذكاء الاصطناعي',540,1690,25,'#ffffffb0',{w:400})}
